@@ -6,7 +6,7 @@
         <script src="https://mun.alex-seltzer.com/lib/jquery.js"></script>
         <script src="http://mun.localhost:3010/lib/jquery.js"></script>
         <style>
-            p, h1, h2 {
+            p:not(.noExpand), h1, h2 {
                 width: 80vw;
                 margin-left: 10vw;
             }
@@ -34,10 +34,43 @@
             .gap {
                 padding-left: 2em;
             }
+            #searchContainer {
+                width: 100vw;
+                align-items: center;
+                text-align: center;
+            }
+            #searchContainer > * {
+                display: inline-block;
+            }
+            .placeholderInitialWidth {
+                field-sizing: content;
+            }
         </style>
     </head>
     <body>
         <h1>Chapters of CT General Statutes</h1>
+        <hr>
+        <div id="searchContainer">
+            <p class="noExpand">Jump to Section — Conn. Gen. Stat. § </p>
+            <form action="/jumpto" method="get">
+                <input type="text" name="title" placeholder="Title" class="placeholderInitialWidth">
+                <p style="display: inline; margin-left: 0;">-</p>
+                <input type="text" name="section" placeholder="Section" class="placeholderInitialWidth">
+                <input type="submit" value="Jump">
+            </form>
+            <div style="width: 50px"></div>
+            <p class="noExpand">Jump to Chapter </p>
+            <form action="/jumpto" method="get">
+                <input type="text" name="chapter" placeholder="Chapter" class="placeholderInitialWidth">
+                <input type="submit" value="Jump">
+            </form>
+            <!-- <div style="width: 150px"></div>
+            <p class="noExpand">Search</p>
+            <form action="/search" method="get">
+                <input type="text" name="q">
+                <input type="submit" value="Search">
+            </form> -->
+        </div>
         <hr>
         <div id="actualLawStuff">
             <!-- %% REPLACE %% -->

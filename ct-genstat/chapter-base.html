@@ -43,6 +43,7 @@
                 display: none !important;
             }
             /* %% CHAPTER ONLY */
+            /* %% TITLE ONLY */
         </style>
     </head>
     <body>
@@ -51,9 +52,9 @@
         <div id="optionsContainer">
             <p><a href="/">Home</a></p>
             <p class="showOnlyInChapter"><a href="/title/<!-- %% TITLE URL -->">Return to <!-- %% TITLE NUMBER --></a></p>
-            <p><a href="#" id="historyHideButton">History hidden</a></p>
-            <p><a href="#" id="sourceHideButton">Sources hidden</a></p>
-            <p><a href="#" id="annotationHideButton">Annotations hidden</a></p>
+            <p><a href="#" id="historyHideButton" class="hideOnTitle">History hidden</a></p>
+            <p><a href="#" id="sourceHideButton" class="hideOnTitle">Sources hidden</a></p>
+            <p><a href="#" id="annotationHideButton" class="hideOnTitle">Annotations hidden</a></p>
         </div>
         <hr>
         <div id="actualLawStuff">
@@ -72,7 +73,7 @@
         });
         $("#sourceHideButton").on("click", function() {
             if($(this).text() == "Sources hidden") {
-                $(this).text("Sources Shown shown");
+                $(this).text("Sources shown");
                 $(".source-first").css("display", "block");
             } else {
                 $(this).text("Sources hidden");

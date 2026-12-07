@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CT Gen Stat - Search</title>
+        <link rel="stylesheet" type="text/css" href="/style.css">
+        <script src="https://mun.alex-seltzer.com/lib/jquery.js"></script>
+        <script src="http://mun.localhost:3010/lib/jquery.js"></script>
+        <style>
+            p:not(.noExpand), h1, h2 {
+                width: 80vw;
+                margin-left: 10vw;
+            }
+            h1 {
+                text-align: center;
+            }
+            h2 {
+                text-indent: 3em;
+            }
+            p:has(.catchln) {
+                text-indent: -4em;
+            }
+            .catchln {
+                font-weight: bold;
+            }
+            .nav_tbl {
+                display: none;
+            }
+            .source-first, .history-first, .annotation-first, .annotation {
+                display: none;
+            }
+            .indentLeft {
+                padding-left: 4em;
+            }
+            .gap {
+                padding-left: 2em;
+            }
+            #searchContainer {
+                width: 100vw;
+                align-items: center;
+                text-align: center;
+            }
+            #searchContainer > * {
+                display: inline-block;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>CT General Statutes Search "<!-- %% SEARCH QUERY -->"</h1>
+        <hr>
+        <div id="searchContainer">
+            <p class="noExpand">Search</p>
+            <form action="/search" method="get">
+                <input type="text">
+                <input type="submit" value="Search">
+            </form>
+        </div>
+        <hr>
+        <div id="actualLawStuff">
+            <!-- %% SEARCH RESULTS %% -->
+        </div>
+    </body>
+</html>

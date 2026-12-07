@@ -1028,6 +1028,18 @@ for i in range(len(chps)):
             chpName = text.split("<h2 class=\"chap-name\">")[1].split("</h2>")[0].replace("<br/>", " ")
             #print(chpName)
             afterHeader = text.split("<hr class=\"chaps_pg_bar\"/>")[1]
+            afterHeader = afterHeader.replace("""</div>
+</body>
+</html>""", "")
+
+            lines = afterHeader.split("\n")
+            constructed = ""
+            for l in lines:
+                if l.startswith("<p>("):
+                    constructed += "<p><b>(%s)</b>" % (l[4:l.find(")")]) + l[l.find(")")+1:]
+                else:
+                    constructed += l
+                constructed += "\n"
             chpData[fname.split("_")[1].split('.')[0].lstrip("0")] = {
                 "number"   : chpNo,
                 "name"     : chpName,
@@ -1035,8 +1047,8 @@ for i in range(len(chps)):
             }
             # print(chpData[i])
             with open("./processed/%s" % fname.replace(".htm", ".xml"), "w") as outf:
-                outf.write(afterHeader)
+                outf.write(constructed)
     except Exception as e:
         pass
         # print(e)
-print(chpData) # Export to chpData
+# print(chpData) # Export to chpData
