@@ -63,9 +63,50 @@ app.get('/style.js', (req, res) => {
 	res.sendFile('style.js', {root: __dirname})
 });
 
+var ogSearchText = fs.readFileSync("./ct-genstat/search-result-base.html").toString();
+
 app.get("/search", (req, res) => {
-    let searchQuery = req.query.q;
-    res.send("Not yet implemented");
+    let searchQuery = req.query.q.toLowerCase();
+    
+    let titlesFound = [];
+    let chaptersFound = [];
+
+    for(i in allTitleData.names) {
+        let name = allTitleData.names[i];
+        if(name.toLowerCase().includes(searchQuery)) {
+            titlesFound.push([`${allTitleData.numbers[i]}: ${allTitleData.names[i]}`, `/title/${allTitleData.numbers[i].split(" ")[1]}`]);
+        }
+    }
+
+    for(nname in chpData) {
+        let data = chpData[nname];
+        // console.log(nname);
+        // console.log(data);
+
+        if(data.name.toLowerCase().includes(searchQuery) || data.number.toLowerCase().includes(searchQuery)) {
+            chaptersFound.push([`${data.number}: ${data.name}`, `/chapter/${nname}`]);
+        }
+    }
+
+    let searchRenderData = "";
+
+    searchRenderData += `<h3 style="padding-left: 50px;">Titles</h3>`;
+
+    titlesFound.forEach((inf) => {
+        searchRenderData += `<h3><a href="${inf[1]}">${inf[0]}</a></h3>`;
+    });
+
+    searchRenderData += `<h3 style="padding-left: 50px;">Chapters</h3>`;
+    chaptersFound.forEach((inf) => {
+        searchRenderData += `<h4><a href="${inf[1]}">${inf[0]}</a></h4>`;
+    });
+
+    let toSend = ogSearchText;
+    toSend = toSend.replaceAll("<!-- %% SEARCH QUERY -->", req.query.q);
+    
+    toSend = toSend.replaceAll("<!-- %% SEARCH RESULTS %% -->", searchRenderData);
+
+    res.send(toSend);
 });
 
 app.get("/jumpto", (req, res) => {
@@ -193,6 +234,10 @@ app.get("/chapter/:chpnum", (req, res) => {
     if(!chpData[req.params.chpnum]) {
         if(chpData[req.params.chpnum.split("–")[0]]) {
             res.redirect(`/chapter/${req.params.chpnum.split("–")[0]}`);
+            return;
+        }
+        if(chpData[removeLeadingZeros(req.params.chpnum)]) {
+            res.redirect(`/chapter/${removeLeadingZeros(req.params.chpnum)}`);
             return;
         }
         res.status(400);

@@ -38,6 +38,9 @@
                 width: 100vw;
                 align-items: center;
                 text-align: center;
+                padding-left: 50px;
+                padding-right: 50px;
+                box-sizing: border-box;
             }
             #searchContainer > * {
                 display: inline-block;
@@ -58,18 +61,18 @@
                 <input type="text" name="section" placeholder="Section" class="placeholderInitialWidth">
                 <input type="submit" value="Jump">
             </form>
-            <div style="width: 50px"></div>
+            <div style="width: 100px"></div>
             <p class="noExpand">Jump to Chapter </p>
             <form action="/jumpto" method="get">
                 <input type="text" name="chapter" placeholder="Chapter" class="placeholderInitialWidth">
                 <input type="submit" value="Jump">
             </form>
-            <!-- <div style="width: 150px"></div>
+            <div style="width: 100px"></div>
             <p class="noExpand">Search</p>
             <form action="/search" method="get">
                 <input type="text" name="q">
                 <input type="submit" value="Search">
-            </form> -->
+            </form>
         </div>
         <hr>
         <div id="actualLawStuff">

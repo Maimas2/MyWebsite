@@ -39,8 +39,47 @@
                 align-items: center;
                 text-align: center;
             }
-            #searchContainer > * {
-                display: inline-block;
+            * {
+                box-sizing: border-box;
+            }
+            #actualLawStuff > p, h1, h2, h3, h4, h5, h6, #optionsContainer {
+                width: 80vw;
+                margin-left: 10vw;
+            }
+            h1 {
+                text-align: center;
+            }
+            p:has(.catchln) {
+                text-indent: max(-4em, -10vw);
+            }
+            .catchln {
+                font-weight: bold;
+            }
+            .nav_tbl {
+                display: none;
+            }
+            .source-first, .history-first, .annotation-first, .annotation {
+                display: none;
+                font-style: italic;
+                width: 74vw !important;
+                margin-left: 13vw !important;
+            }
+            hr {
+                width: 80vw
+            }
+            #optionsContainer > * {
+                display: inline;
+                margin-left: 2em;
+                margin-right: 2em;
+            }
+            .showOnlyInChapter {
+                display: none !important;
+            }
+            .noExpand {
+                display: inline;
+            }
+            form {
+                display: inline;
             }
         </style>
     </head>
@@ -48,9 +87,11 @@
         <h1>CT General Statutes Search "<!-- %% SEARCH QUERY -->"</h1>
         <hr>
         <div id="searchContainer">
+            <p class="noExpand"><a href="/">Home</a></p>
+            <div style="width: 100px; display: inline-block;"></div>
             <p class="noExpand">Search</p>
             <form action="/search" method="get">
-                <input type="text">
+                <input type="text" name="q" value="<!-- %% SEARCH QUERY -->">
                 <input type="submit" value="Search">
             </form>
         </div>

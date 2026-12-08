@@ -9,9 +9,22 @@
             * {
                 box-sizing: border-box;
             }
-            #actualLawStuff > p, h1, h2, h3, #optionsContainer {
+            #actualLawStuff > p, h1, h2, h3 {
                 width: 80vw;
                 margin-left: 10vw;
+            }
+            #optionsContainer {
+                width: 100vw;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 50px;
+                padding-right: 50px;
+                box-sizing: border-box;
+                text-align: center;
+            }
+            #optionsContainer > p:has(a) {
+                margin-left: 20px;
+                margin-right: 20px;
             }
             h1 {
                 text-align: center;
@@ -31,16 +44,26 @@
                 width: 74vw !important;
                 margin-left: 13vw !important;
             }
-            hr {
-                width: 80vw
-            }
             #optionsContainer > * {
-                display: inline;
-                margin-left: 2em;
-                margin-right: 2em;
+                display: inline-block;
+                /* margin-left: 2em;
+                margin-right: 2em; */
             }
             .showOnlyInChapter {
                 display: none !important;
+            }
+            table {
+                border: 1px solid black;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: center;
+            }
+            td {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .placeholderInitialWidth {
+                field-sizing: content;
             }
             /* %% CHAPTER ONLY */
             /* %% TITLE ONLY */
@@ -52,9 +75,29 @@
         <div id="optionsContainer">
             <p><a href="/">Home</a></p>
             <p class="showOnlyInChapter"><a href="/title/<!-- %% TITLE URL -->">Return to <!-- %% TITLE NUMBER --></a></p>
-            <p><a href="#" id="historyHideButton" class="hideOnTitle">History hidden</a></p>
-            <p><a href="#" id="sourceHideButton" class="hideOnTitle">Sources hidden</a></p>
-            <p><a href="#" id="annotationHideButton" class="hideOnTitle">Annotations hidden</a></p>
+            <p class="hideOnTitle"><a href="#" id="historyHideButton">History hidden</a></p>
+            <p class="hideOnTitle"><a href="#" id="sourceHideButton">Sources hidden</a></p>
+            <p class="hideOnTitle"><a href="#" id="annotationHideButton">Annotations hidden</a></p>
+            <br>
+            <p class="noExpand">Jump to Section — Conn. Gen. Stat. § </p>
+            <form action="/jumpto" method="get">
+                <input type="text" name="title" placeholder="Title" class="placeholderInitialWidth">
+                <p style="display: inline; margin-left: 0;">-</p>
+                <input type="text" name="section" placeholder="Section" class="placeholderInitialWidth">
+                <input type="submit" value="Jump">
+            </form>
+            <div style="width: 100px"></div>
+            <p class="noExpand">Jump to Chapter </p>
+            <form action="/jumpto" method="get">
+                <input type="text" name="chapter" placeholder="Chapter" class="placeholderInitialWidth">
+                <input type="submit" value="Jump">
+            </form>
+            <div style="width: 100px"></div>
+            <p class="noExpand">Search</p>
+            <form action="/search" method="get">
+                <input type="text" name="q">
+                <input type="submit" value="Search">
+            </form>
         </div>
         <hr>
         <div id="actualLawStuff">
