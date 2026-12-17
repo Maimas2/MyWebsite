@@ -65,7 +65,7 @@ var wildcardString = os.hostname().includes("alex") ? "*" : "{*any}";
 var ogText = fs.readFileSync("./astro/reader.html").toString();
 
 app.get('/', (req, res) => {
-    res.redirect("/topics/");
+    res.redirect("/astro/topics/");
     // TODO : Implement actual home screen
 });
 
@@ -129,7 +129,7 @@ app.get("/nlink/" + wildcardString, (req, res) => {
     }
 });
 
-app.post("/api/search", jsonParser, (req, res) => {
+app.post("/api/search", (req, res) => {
     if(!"searchTerm" in req.body) {
         res.send({success : false, message : "No search term sent!"});
         return;

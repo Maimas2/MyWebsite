@@ -5,8 +5,7 @@ const app = express();
 
 const ws         = require("express-ws")(app);
 
-var jsonParse = bodyParser.json();
-app.use(express.json());
+// app.use(bodyParser.json());
 
 class VoteGroup {
 	name;
@@ -74,8 +73,6 @@ function createSalt() {
     }
     return building;
 }
-
-const port = 3000;
 
 app.get('/', (req, res) => {
 	res.sendFile('index.html', {root: __dirname})
@@ -153,7 +150,7 @@ function sendWsHeartbeat() {
     })
 }
 
-app.post("/getvote", jsonParse, (req, res) => {
+app.post("/getvote", (req, res) => {
 	console.log(req.body);
 
 	if(!req.body.voteName) {
@@ -176,7 +173,7 @@ app.post("/getvote", jsonParse, (req, res) => {
 	});
 });
 
-app.post("/deleteperson", jsonParse, (req, res) => {
+app.post("/deleteperson", (req, res) => {
 	if(!listOfVotingGroups[req.body.voteName]) {
 		res.status(404).send({error : "Could not find vote"});
 		return;
@@ -188,7 +185,7 @@ app.post("/deleteperson", jsonParse, (req, res) => {
 	res.send({message : `Deleted ${req.body.person}`});
 });
 
-app.post("/login", jsonParse, (req, res) => {
+app.post("/login", (req, res) => {
 	/* req.body = {
 		name : name of voting person eg. Mark,
 		voteName : name of the vote, eg. "Waterford MUN March 2025 conference"
@@ -218,7 +215,7 @@ app.get("/getvotes", (req, res) => {
 	res.send({votes : tvote.votes});
 });
 
-app.post("/createvote", jsonParse, (req, res) => {
+app.post("/createvote", (req, res) => {
 	console.log(req.body);
 	if(!req.body.voteName) {
 		res.status(400).send({message : "Bad CreateVote query. No action taken."});

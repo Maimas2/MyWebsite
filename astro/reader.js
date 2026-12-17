@@ -7,7 +7,7 @@ function doSearch() {
 
     $.ajax({
         type : "POST",
-        url  : "/api/search",
+        url  : "/astro/api/search",
         contentType: 'application/json',
         data : JSON.stringify(d),
         success : function(res) {
@@ -120,7 +120,7 @@ function processText(oggText, splitterLevel=0, stringify=false) { // Doesn't act
             let isExternal = og.includes("e");
             let showsSign  = og.includes("e") && (!og.includes("s"));
             lines = lines.concat(
-                $("<a>").attr("href", isExternal ? dest : ("/topics/" + dest)).text(display + (showsSign ? " 🗗" : "")).css("display", "inline")
+                $("<a>").attr("href", isExternal ? dest : ("/astro/topics/" + dest)).text(display + (showsSign ? " 🗗" : "")).css("display", "inline")
             );
         } else if(splitIntoTags[i].startsWith("nlink")) {
             var og = splitIntoTags[i];
@@ -140,7 +140,7 @@ function processText(oggText, splitterLevel=0, stringify=false) { // Doesn't act
             var dest    = splitIntoTags[++i];
 
             lines = lines.concat(
-                $("<a>").attr("href", window.location.pathname + "/" + dest).text(display).css("display", "inline")
+                $("<a>").attr("href", window.location.pathname + "/astro/" + dest).text(display).css("display", "inline")
             );
         } else if(splitIntoTags[i] == "bold" || splitIntoTags[i] == "b") {
             var display = splitIntoTags[++i];
@@ -362,7 +362,7 @@ function setupPage() {
 
         $("#randomEquation").html(`\\[ ${data.randomEquation.equationText} \\]`);
         $("#randomEquationHeader").text(`Random Equation: ${data.randomEquation.fancyName}`);
-        $("#randomEquationLink").attr("href", `/topics/${data.randomEquation.name}`);
+        $("#randomEquationLink").attr("href", `/astro/topics/${data.randomEquation.name}`);
 
         footnotes = [];
         processText(data.fullText.replaceAll("\\n", "\n"));
@@ -375,7 +375,7 @@ function setupPage() {
         MathJax.typeset();
     }
 
-    if(window.location.pathname.includes("/topics/alleqs")) {
+    if(window.location.pathname.includes("/astro/topics/alleqs")) {
         MathJax.typeset();
 
         $("h2").css("text-align", "center");

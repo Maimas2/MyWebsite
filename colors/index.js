@@ -14,9 +14,9 @@ app.get('/style.css', (req, res) => {
 	res.sendFile('style.css', {root: __dirname})
 });
 
-app.get('/vote.js', (req, res) => {
+app.get('/colors.js', (req, res) => {
     res.type("application/javascript");
-	res.sendFile('vote.js', {root: __dirname})
+	res.sendFile('colors.js', {root: __dirname})
 });
 
 app.get('/iro.min.js', (req, res) => {

@@ -32,7 +32,7 @@ class PageClass {
 var wildcardString = os.hostname().includes("alex") ? "*" : "{*any}";
 
 app.get('/', (req, res) => {
-    res.redirect("/topics/");
+    res.redirect("/mun-help/topics/");
     // TODO : Implement actual home screen
 });
 
@@ -94,7 +94,6 @@ app.get("/nlink/" + wildcardString, (req, res) => {
     if(nLinkPageName in namePageNlink) {
         res.redirect(namePageNlink[nLinkPageName] + (subpage == "" ? "" : "/" + subpage));
     } else {
-        //res.send("KILL YOURSELF");
         res.send("Page not found");
     }
 });

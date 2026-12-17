@@ -109,7 +109,7 @@ function processText(oggText, splitterLevel=0, stringify=false) { // Doesn't act
             var dest    = splitIntoTags[++i];
 
             lines = lines.concat(
-                $("<a>").attr("href", og.includes("e") ? dest : ("/topics/" + dest)).text(display + (og.includes("e") ? " 🗗" : "")).css("display", "inline")
+                $("<a>").attr("href", og.includes("e") ? dest : ("/mun-help/topics/" + dest)).text(display + (og.includes("e") ? " 🗗" : "")).css("display", "inline")
             );
         } else if(splitIntoTags[i].startsWith("nlink")) {
             var og = splitIntoTags[i];
@@ -122,7 +122,7 @@ function processText(oggText, splitterLevel=0, stringify=false) { // Doesn't act
             }
 
             lines = lines.concat(
-                $("<a>").attr("href", "/nlink/" + dest).text(display).css("display", "inline")
+                $("<a>").attr("href", "/mun-help/nlink/" + dest).text(display).css("display", "inline")
             );
         } else if(splitIntoTags[i] == "rlink") {
             var display = splitIntoTags[++i];
@@ -318,7 +318,7 @@ function setupPage() {
 
     $("#parentLink").append(document.createTextNode(" > "));
 
-    var buildingLink = "/topics/";
+    var buildingLink = "/mun-help/topics/";
     var iii = 0;
     data.stackTrace.forEach((el) => {
         buildingLink += data.stackTraceUrls[iii++] + "/";

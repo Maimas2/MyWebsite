@@ -21,6 +21,11 @@ app.get('/', (req, res) => {
     }
 });
 
+app.get("/human.json", (req, res) => {
+    res.type("application/json");
+    res.sendFile("./human.json", {root: __dirname});
+});
+
 app.get('/style.css', (req, res) => {
     if(isFilesPortalOpen) {
         res.sendFile('style.css', {root: __dirname});

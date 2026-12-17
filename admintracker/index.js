@@ -305,6 +305,11 @@ app.get("/admin/approve/:id", (req, res) => {
     });
 });
 
+app.get("/human.json", (req, res) => {
+    res.type("application/json");
+    res.sendFile("./human.json", {root: __dirname});
+});
+
 app.get("/admin/exploredb", (req, res) => {
     res.redirect("/admin/exploredb/items");
 });
@@ -452,13 +457,13 @@ app.post("/api/admin/fetchexplore/:db", (req, res) => {
     }
 });
 
-const connection = mysql.createConnection({
-    host: "localhost",
-    user: process.env.MYSQL_USRN,
-    password: process.env.MYSQL_PSWD,
-    database: "sys",
-    port: 3300
-});
+// const connection = mysql.createConnection({
+//     host: "localhost",
+//     user: process.env.MYSQL_USRN,
+//     password: process.env.MYSQL_PSWD,
+//     database: "sys",
+//     port: 3300
+// });
 
 module.exports.app = app;
 

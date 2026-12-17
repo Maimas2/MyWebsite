@@ -63,6 +63,11 @@ app.get('/style.js', (req, res) => {
 	res.sendFile('style.js', {root: __dirname})
 });
 
+app.get("/human.json", (req, res) => {
+    res.type("application/json");
+    res.sendFile("./human.json", {root: __dirname});
+});
+
 var ogSearchText = fs.readFileSync("./ct-genstat/search-result-base.html").toString();
 
 app.get("/search", (req, res) => {

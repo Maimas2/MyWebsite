@@ -19,7 +19,7 @@ function doLoginThing(name) {
 
     $.ajax({
         type    : "POST",
-        url     : "/login",
+        url     : "/vote/login",
         contentType : "application/json",
         success : function(returned) {
             console.log(returned);
@@ -123,7 +123,7 @@ $("#loginButton").on("click", function() {
     currentVoteName = $("#nameLabel").val();
     $.ajax({
         type    : "POST",
-        url     : "/getvote",
+        url     : "/vote/getvote",
         contentType : "application/json",
         success : function(returned) {
             console.log(returned);
@@ -138,7 +138,7 @@ $("#loginButton").on("click", function() {
 
             $(".toEnable").attr("disabled", false);
 
-            ws = new WebSocket("/ws", "echo-protocol");
+            ws = new WebSocket("/vote/ws", "echo-protocol");
             ws.onopen = function() {
                 ws.send(JSON.stringify({
                     type : "setup",

@@ -53,7 +53,7 @@ $("#loginButton").on("click", function(_e) {
     currentVoteName = $("#voteNameInput").val();
     $.ajax({
         type    : "POST",
-        url     : "/getvote",
+        url     : "/vote/getvote",
         contentType : "application/json",
         success : onLogin,
         error   : function(returned) {
@@ -66,7 +66,7 @@ $("#loginButton").on("click", function(_e) {
 function onLogin(returned) {
     console.log(returned);
 
-    ws = new WebSocket("/ws", "echo-protocol");
+    ws = new WebSocket("/vote/ws", "echo-protocol");
     ws.onopen = function() {
         $("#login").remove();
         ws.send(JSON.stringify({
@@ -110,7 +110,7 @@ function onLogin(returned) {
 
                         $.ajax({
                             type    : "POST",
-                            url     : "/deleteperson",
+                            url     : "/vote/deleteperson",
                             contentType : "application/json",
                             success : function(returned) {
                                 console.log(returned);
@@ -142,7 +142,7 @@ $("#createVoteButton").on("click", function() {
     currentVoteName = $("#voteNameInput").val();
     $.ajax({
         type    : "POST",
-        url     : "/createvote",
+        url     : "/vote/createvote",
         contentType : "application/json",
         success : onLogin,
         error   : function(returned) {

@@ -1,0 +1,22 @@
+{
+    "version": "0.1.1",
+    "url": "https://alex-seltzer.com",
+    "vouches": [
+        {
+            "url": "https://alex-seltzer.com",
+            "vouched_at": "2026-12-17"
+        },
+        {
+            "url": "https://files.alex-seltzer.com",
+            "vouched_at": "2026-12-17"
+        },
+        {
+            "url": "https://admin.alex-seltzer.com",
+            "vouched_at": "2026-12-17"
+        },
+        {
+            "url": "https://stat.alex-seltzer.com",
+            "vouched_at": "2026-12-17"
+        }
+    ]
+}

@@ -173,6 +173,11 @@ app.get("/chat.js", (req, res) => {
     res.sendFile("./chat/chat.js", {root : __dirname});
 });
 
+app.get("/human.json", (req, res) => {
+    res.type("application/json");
+    res.sendFile("./human.json", {root: __dirname});
+});
+
 app.get("/operator", (req, res) => {
     res.sendFile("./operator/operator.html", {root : __dirname});
 });

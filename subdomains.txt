@@ -1,22 +1,20 @@
-mun  mun  Run A Model UN Confrence 
-sbest  scibowltopics  SBEST
-vote  vote  Online Parliamentary Voting
-uscode  uscodereader  US Code Reader (android app)
-writings  writings  Random Writings
-usgovt  usgovt  Outline of the US Government
-stuff  school  Random work and stuff
-mun-help  mun-help  Model UN Help
-chess  chess  A Completely Normal Chess Game
-colors  colors  Colors
-rssmaker  rssmaker  RSS Maker
-scibowl  scibowl  Run A Science Bowl Game
-500  500  Project 500
-edu  learning  Free Online Learning Resources
-astro  astro  Astrophysics Equations
-files  files  Personal file upload service
-form  form  Custom form hoster
-link  link  Custom redirect manager
-largengdle  largengdle  LargeNGDLE Random Betting Game. Play with Friends Today!
-admin  admintracker  Admin Tracker! Yay
-stat  ct-genstat  CT General Statutes, but in a better format. Yay!
-countdown  countdown  Waiting for the big moment(s)!
+s  mun  mun  Run A Model UN Confrence
+#p  sbest  scibowltopics  SBEST
+#p  vote  vote  Online Parliamentary Voting
+p  uscode  uscodereader  US Code Reader (android app)
+p  writings  writings  Random Writings
+p  stuff  school  Random work and stuff
+#p  mun-help  mun-help  Model UN Help
+#p  chess  chess  A Completely Normal Chess Game (taking out for now bc of server config bs, sorry :-( )
+p  colors  colors  Colors
+p  rssmaker  rssmaker  RSS Maker
+p  scibowl  scibowl  Run A Science Bowl Game
+p  edu  learning  Free Online Learning Resources
+#p  astro  astro  Astrophysics Equations
+s  files  files  Personal file upload service
+p  form  form  Custom form hoster
+p  link  link  Custom redirect manager
+p  largengdle  largengdle  LargeNGDLE Random Betting Game. Play with Friends Today!
+s  admin  admintracker  Admin Tracker! Yay
+s  stat  ct-genstat  CT General Statutes, but in a better format. Yay!
+p  countdown  countdown  Waiting for the big moment(s)!

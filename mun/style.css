@@ -282,10 +282,6 @@ input[type=number] {
     text-align: center;
     place-items: center;
 }
-#popupPage > div.largePopup {
-    /* top: 20%;
-    height: 60%; */
-}
 #exitButtons {
     position: absolute;
     width: 50%;
@@ -475,6 +471,7 @@ input[type="text"]:focus-visible, input[type="number"]:focus-visible {
     line-height: 40px;
     margin: 20px !important;
     margin-top: 0 !important;
+    width: 85%;
 }
 #yeaRollCallSegment {
     position: absolute;
@@ -501,7 +498,7 @@ input[type="text"]:focus-visible, input[type="number"]:focus-visible {
 }
 #abstainRollCallSegment {
     position: absolute;
-    background-color: #ddd;
+    background-color: rgb(170, 170, 170);
     right: 0;
     top: 0;
     width: 100%;

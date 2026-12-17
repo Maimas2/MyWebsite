@@ -51,18 +51,32 @@ for (var i = 0; i < l.length; i++) {
     let bs = b.split("  ");
     if (b.trim() == "") continue;
     try {
-        if (process.argv.length > 2 && bs[1] != process.argv[2]) {
+        let code = bs[0];
+        bs = bs.slice(1, bs.length);
+        if(code == "s") {
+            if (process.argv.length > 2 && bs[1] != process.argv[2]) {
+                port += 1;
+                continue;
+            }
+            var tf = require(`./${bs[1]}/index`);
+            tf.name = bs[0];
+            listOfSubdomainFiles.push(tf);
+            tf.startUpFunction();
+            var tapp = tf.app;
             port += 1;
-            continue;
+            tapp.listen(port);
+            console.log(`${bs[0]} (${code}) is listening on port ${port}`);
+        } else if(code == "p") {
+            var tf = require(`./${bs[1]}/index`);
+            tf.name = bs[0];
+            listOfSubdomainFiles.push(tf);
+            tf.startUpFunction();
+            // tf.app.listen(3000);
+            app.use(`/${bs[0]}`, tf.app);
+            console.log(`${bs[0]} (${code}) is listening on port ${3000}`);
+        } else {
+            console.warn(`Found unknown code '${code}', skipping`)
         }
-        var tf = require(`./${bs[1]}/index`);
-        tf.name = bs[0];
-        listOfSubdomainFiles.push(tf);
-        tf.startUpFunction();
-        var tapp = tf.app;
-        port += 1;
-        tapp.listen(port);
-        console.log(`${bs[0]} is listening on port ${port}`);
     } catch (e) {
         console.warn(`Error in hosting subdomain ${bs[0]}, skipping...`);
         console.warn(e);
@@ -127,9 +141,9 @@ app.get("/ComputerModernSerif.ttf", (req, res) => {
     res.sendFile("./mun/fonts/cmunrm.ttf", { root: __dirname });
 });
 
-app.get("/mun", (req, res) => {
-    res.redirect("https://mun.alex-seltzer.com");
-});
+// app.get("/mun", (req, res) => {
+//     res.redirect("https://mun.alex-seltzer.com");
+// });
 
 let licenseText = fs.readFileSync("./LICENSE").toString();
 
@@ -279,6 +293,15 @@ let favSong = fs.readFileSync("./favsong.txt").toString().replaceAll("\n", "");
 
 app.post("/setcurrentquote", (req, res) => {
     console.log(req.body);
+});
+
+app.get("/human.json", (req, res) => {
+    res.type("application/json");
+    res.sendFile("./human.json", {root: __dirname});
+});
+
+app.get("/ai", (req, res) => {
+    res.redirect("https://libre.fm/ai");
 });
 
 app.get("/", (req, res) => {
